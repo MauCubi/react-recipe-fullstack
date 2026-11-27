@@ -6,6 +6,10 @@ const express = require('express')
 
 const app = express()
 
+// Base de datos
+dbConnection().catch(console.error)
+
+// Middlewares
 app.use(cors())
 app.use(express.json())
 
@@ -17,7 +21,11 @@ app.get('/api/health', (req, res) => {
     })
 })
 
-// Base de datos
-dbConnection().catch(console.error)
+// Rutas
+app.use('/api/auth', require('./routes/auth'))
+app.use('/api/recipes', require('./routes/recipes'))
+app.use('/api/categories', require('./routes/categories'))
+app.use('/api/reviews', require('./routes/reviews'))
+app.use('/api/users', require('./routes/users'))
 
 export default app
