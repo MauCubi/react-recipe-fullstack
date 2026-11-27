@@ -1,5 +1,7 @@
 import { Request, Response, NextFunction } from 'express'
-import { validationResult } from 'express-validator/src/validation-result';
+// import { validationResult } from 'express-validator/src/validation-result';
+import { validationResult } from 'express-validator'
+
 
 
 export const fieldValidator = (req: Request, res: Response, next: NextFunction) => {
