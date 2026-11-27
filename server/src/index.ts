@@ -19,6 +19,14 @@ app.use( express.static('public') )
 // Parseo de body
 app.use( express.json() )
 
+
+app.get('/api/health', (req, res) => {
+    res.status(200).json({
+        status: 'OK',
+        message: 'Backend funcionando'
+    })
+})
+
 // Rutas
 app.use('/api/auth', require('./routes/auth'))
 app.use('/api/recipes', require('./routes/recipes'))

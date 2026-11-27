@@ -3,7 +3,7 @@ const mongoose = require('mongoose')
 export const dbConnection = async () => {
 
     try {
-        mongoose.connect(process.env.DB_CNN)
+        await mongoose.connect(process.env.DB_CNN)
         mongoose.set('strictQuery', true)
         console.log('DB ONLINE')
         
